@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ODS 10 - Redução das Desigualdades</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- TOPO / BANNER -->
+  <section class="banner-topo">
+    <div class="texto-banner">
+      <h1>ODS 10 - Redução das Desigualdades</h1>
+      <p>Promovendo igualdade, inclusão e oportunidades para todos</p>
+      <button onclick="scrollToSection('introducao')">Saiba Mais</button>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <header>
+    <nav>
+      <button onclick="scrollToSection('introducao')">Introdução</button>
+      <button onclick="scrollToSection('temas')">Temas em Destaque</button>
+      <button onclick="scrollToSection('acoes')">Ações</button>
+      <button onclick="scrollToSection('contato')">Contato</button>
+    </nav>
+  </header>
+
+  <!-- SEÇÕES -->
+  <main>
+    <section id="introducao">
+      <h2>Introdução</h2>
+      <p>
+        A ODS 10 busca reduzir as desigualdades dentro dos países e entre eles.
+        Ela tem como objetivo garantir que todos tenham acesso igualitário a
+        oportunidades e recursos, promovendo inclusão social, econômica e
+        política para todos.
+      </p>
+    </section>
+
+    <section id="temas">
+      <h2>Temas em Destaque</h2>
+      <div class="temas-botoes">
+        <button onclick="mostrarTema('desigualdade')">Desigualdade Econômica</button>
+        <button onclick="mostrarTema('inclusao')">Inclusão Social</button>
+        <button onclick="mostrarTema('educacao')">Acesso à Educação</button>
+        <button onclick="mostrarTema('direitos')">Direitos Humanos</button>
+      </div>
+      <div id="conteudo-tema" class="tema-conteudo">
+        <p>Selecione um tema acima para saber mais.</p>
+      </div>
+    </section>
+
+    <section id="acoes">
+      <h2>Ações que Podemos Tomar</h2>
+      <div class="cards">
+        <div class="card">
+          <img src="img/topo.jpg" alt="Respeito e diversidade" class="card-img" />
+          <p>Valorizar e respeitar todas as pessoas.</p>
+        </div>
+        <div class="card">
+          <img src="img/topo.jpg" alt="Inclusão social" class="card-img" />
+          <p>Promover a diversidade e a inclusão.</p>
+        </div>
+        <div class="card">
+          <img src="img/topo.jpg" alt="Combate à discriminação" class="card-img" />
+          <p>Combater a discriminação em qualquer ambiente.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contato">
+      <h2>Contato</h2>
+      <p>
+        Quer saber mais ou participar de ações sobre a ODS 10? Entre em contato
+        com nossa equipe!
+      </p>
+      <button class="botao-contato" onclick="alert('Obrigado pelo interesse!')">
+        Saiba Mais
+      </button>
+    </section>
+  </main>
+
+  <!-- BOTÃO VOLTAR AO TOPO -->
+  <button id="topo" onclick="voltarAoTopo()">⬆</button>
+
+  <!-- SCRIPT -->
+  <script>
+    // Rolagem suave
+    function scrollToSection(id) {
+      document.getElementById(id).scrollIntoView({ behavior: "smooth" });
+    }
+
+    // Mostrar temas
+    function mostrarTema(tema) {
+      const conteudo = document.getElementById("conteudo-tema");
+      const textos = {
+        desigualdade:
+          "A desigualdade econômica concentra recursos em poucos, afetando o desenvolvimento coletivo.",
+        inclusao:
+          "A inclusão social busca garantir participação igualitária de todos na sociedade.",
+        educacao:
+          "Educação de qualidade é essencial para reduzir desigualdades a longo prazo.",
+        direitos:
+          "Os direitos humanos asseguram dignidade, liberdade e igualdade para todos."
+      };
+      conteudo.innerHTML = <p>${textos[tema]}</p>;
+    }
+
+    // Botão voltar ao topo
+    const topo = document.getElementById("topo");
+    window.addEventListener("scroll", () => {
+      topo.style.display = window.scrollY > 200 ? "block" : "none";
+    });
+    function voltarAoTopo() {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  </script>
+</body>
+</html>
